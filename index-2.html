@@ -1,0 +1,212 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐏𝐀𝐆𝐀𝐋 𝐋𝐀𝐑𝐊𝐀 𝐒𝐈𝐌 𝐃𝐀𝐓𝐀𝐁𝐀𝐒𝐄 - </title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --green:#00ff8c;
+            --dark:#00130d;
+            --glass:rgba(255,255,255,0.12);
+            --border:rgba(255,255,255,0.25);
+        }
+
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Inter',sans-serif;
+            background: radial-gradient(circle at center, #00281f, #000d09, #000);
+            color:white;
+            padding:25px;
+            text-align:center;
+        }
+
+        .container{
+            max-width:500px;
+            margin:auto;
+            padding:25px;
+            border-radius:30px;
+            background:var(--glass);
+            backdrop-filter:blur(12px);
+            border:1px solid var(--border);
+            box-shadow:0 0 40px rgba(0,255,150,0.2);
+        }
+
+        .profile-img{
+            width:150px;
+            height:150px;
+            border-radius:50%;
+            overflow:hidden;
+            border:3px solid var(--green);
+            margin:auto;
+            box-shadow:0 0 25px var(--green);
+        }
+        .profile-img img{width:100%;height:100%;object-fit:cover;}
+
+        h1{
+            font-family:'Montserrat',sans-serif;
+            font-size:1.9rem;
+            font-weight:900;
+            margin:18px 0;
+            line-height:36px;
+        }
+
+        .tagline{
+            font-size:14px;
+            opacity:.75;
+            margin-bottom:18px;
+        }
+
+        input{
+            width:100%;
+            padding:15px;
+            border-radius:14px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.2);
+            color:white;
+            text-align:center;
+            font-weight:600;
+            margin-bottom:12px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            border-radius:14px;
+            border:none;
+            font-weight:700;
+            margin-top:10px;
+            cursor:pointer;
+            font-size:15px;
+        }
+
+        #search-button{
+            background:linear-gradient(90deg,#00ff9d,#00995c);
+            color:#00341e;
+            box-shadow:0 0 18px rgba(0,255,150,0.4);
+        }
+
+        #copy-button{
+            background:#222;
+            border:1px solid var(--green);
+            display:none;
+        }
+
+        .link{
+            display:block;
+            background:linear-gradient(90deg,#25d366,#128c7e);
+            padding:14px;
+            border-radius:14px;
+            text-decoration:none;
+            font-weight:700;
+            margin-top:9px;
+            color:white;
+        }
+
+        #results{
+            background:rgba(0,0,0,0.35);
+            border-radius:10px;
+            padding:15px;
+            margin-top:15px;
+            font-size:14px;
+            min-height:60px;
+            white-space:pre-wrap;
+        }
+
+        .note{
+            font-size:13px;
+            margin-top:12px;
+            opacity:.8;
+        }
+
+        footer{
+            margin-top:15px;
+            font-size:12px;
+            opacity:.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="profile-img">
+            <img src="https://i.postimg.cc/sDMKL1XP/IMG-20250904-WA0070(2).jpg">
+        </div>
+
+        <h1>𝐏𝐀𝐆𝐀𝐋 𝐋𝐀𝐑𝐊𝐀 <br> 𝐒𝐈𝐌 𝐃𝐀𝐓𝐀𝐁𝐀𝐒𝐄</h1>
+        <div class="tagline">Hacker Official ● Pakistan's Most Advanced SIM Lookup System</div>
+
+        <input type="text" id="phone-number" placeholder="Enter SIM / CNIC (03xxx or CNIC)">
+
+        <button id="search-button">SEARCH DATABASE</button>
+
+        <a class="link" href="https://whatsapp.com/channel/0029VbAz5RODp2QFwUbFC21b" target="_blank">📢 JOIN OFFICIAL CHANNEL</a>
+
+        <a class="link" href="https://wa.me/923141495075?text=Hello%20Amna%20Rajpoot%20Hacker%20Official%2C%20I%20need%20Paid%20Fresh%20Data" target="_blank">💬CONTACT OWNER</a>
+
+        <div id="results"></div>
+        <button id="copy-button">COPY RESULTS</button>
+
+        <div class="note">
+
+        </div>
+
+        <footer>© 2025 𝐏𝐀𝐆𝐀𝐋 𝐋𝐀𝐑𝐊𝐀 𝐒𝐈𝐌 𝐃𝐀𝐓𝐀𝐁𝐀𝐒𝐄 l</footer>
+
+    </div>
+
+
+<script>
+const API_BASE_URL = 'https://sim-data.ftgmhacks.workers.dev/';
+const phoneInput = document.getElementById("phone-number");
+const searchButton = document.getElementById("search-button");
+const resultsDiv = document.getElementById("results");
+const copyButton = document.getElementById("copy-button");
+
+async function searchDatabase() {
+    const number = phoneInput.value.trim();
+    if (!number) return alert("Enter number first!");
+
+    resultsDiv.innerHTML = "⏳ Searching...";
+    copyButton.style.display = "none";
+
+    try {
+        const res = await fetch(API_BASE_URL + "?number=" + number);
+        const data = await res.json();
+
+        let records = data.detail || data.data || data.records || data;
+
+        if (!Array.isArray(records) || records.length === 0) {
+            resultsDiv.innerHTML = "❌ No Record Found\n\n⚠️This is a Fresh Number You Can get Paid Full Data Contact on WhatsApp For Paid Results 03141495075";
+            return;
+        }
+
+        resultsDiv.innerText = records.map(record => `
+NAME: ${record.name || 'N/A'}
+NUMBER: ${record.mobile || record.number || 'N/A'}
+CNIC: ${record.cnic || record.idcard || 'N/A'}
+ADDRESS: ${record.address || 'N/A'}
+------------------------------
+        `.trim()).join("\n\n");
+
+        copyButton.style.display = "block";
+
+    } catch (err) {
+        resultsDiv.innerHTML = "⚠ API Error – Try Again";
+    }
+}
+
+function copyResults() {
+    navigator.clipboard.writeText(resultsDiv.innerText)
+    alert("Copied!");
+}
+
+searchButton.onclick = searchDatabase;
+copyButton.onclick = copyResults;
+</script>
+
+</body>
+</html>
